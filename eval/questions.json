@@ -1,0 +1,4 @@
+[
+  {"question": "Replace with a question about your PDF", "expected_file": "your_file.pdf", "expected_page": 1},
+  {"question": "Add 20-30 questions across your PDFs", "expected_file": "your_file.pdf", "expected_page": 2}
+]
