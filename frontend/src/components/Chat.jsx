@@ -49,7 +49,7 @@ export default function Chat({ messages, loading, onAsk, onClear, disabled, scop
           <span className={`inline-block text-xs transition-transform duration-300 ${sidebarOpen ? "" : "rotate-180"}`}>◀</span>
         </button>
         <p className="min-w-0 flex-1 truncate text-sm text-muted">Asking <span className="font-semibold text-ink">{scopeLabel}</span></p>
-        <button onClick={onClear} disabled={messages.length === 0} className="rounded-xl px-3 py-1.5 text-sm text-muted transition hover:bg-white/80 active:scale-95 disabled:opacity-30">
+        <button onClick={onClear} disabled={loading || messages.length === 0} className="rounded-xl px-3 py-1.5 text-sm text-muted transition hover:bg-white/80 active:scale-95 disabled:opacity-30">
           Clear chat
         </button>
       </header>
@@ -77,7 +77,7 @@ export default function Chat({ messages, loading, onAsk, onClear, disabled, scop
 
           {messages.map((m, i) => <Message key={i} msg={m} onTick={stick} />)}
 
-          {loading && (
+          {loading && messages.at(-1)?.role !== "assistant" && (
             <div className="rise flex gap-3">
               <div className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#d8f3e4] text-sm text-[#1d7550]">✦</div>
               <div className="inline-flex items-center gap-1.5 rounded-3xl rounded-tl-md bg-white/85 px-5 py-4">

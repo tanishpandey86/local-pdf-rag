@@ -1,3 +1,4 @@
+import { pageUrl } from "../api.js";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { sourceTone } from "../palette.js";
@@ -16,7 +17,7 @@ function useReveal(text, enabled) {
     }, 16);
     return () => clearInterval(t);
   }, [text, enabled]);
-  return text.slice(0, n);
+  return enabled ? text.slice(0, n) : text;
 }
 
 const Avatar = () => (
@@ -123,11 +124,18 @@ export default function Message({ msg, onTick }) {
                         <button onClick={() => setOpen(open === src.id ? null : src.id)} className="flex w-full items-center gap-2.5 px-3 py-2 text-left">
                           <span className="grid h-6 w-6 place-items-center rounded-md text-xs font-bold" style={{ background: t.mark, color: t.fg }}>{src.id}</span>
                           <span className="flex-1 truncate">{src.file}, page {src.page}</span>
-                          {src.distance > 0 && <span className="text-xs text-muted">{Math.round((1 - src.distance) * 100)}% match</span>}
+                          {src.distance != null && <span className="text-xs text-muted">{Math.round((1 - src.distance) * 100)}% cosine</span>}
                           <span className={`text-muted transition-transform duration-300 ${open === src.id ? "rotate-180" : ""}`}>▾</span>
                         </button>
                         <div className={`acc ${open === src.id ? "open" : ""}`}>
-                          <div><p className="whitespace-pre-wrap px-4 pb-3 font-serif text-[15px] leading-relaxed">{src.snippet}</p></div>
+                          <div><p className="whitespace-pre-wrap px-4 pb-3 font-serif text-[15px] leading-relaxed">{src.snippet}</p>
+                            {open === src.id && src.chunk != null && src.doc_id.length === 64 && (
+                              <a href={pageUrl(src)} target="_blank" rel="noreferrer" className="block px-4 pb-4 text-sm text-violet-800">
+                                Open cited page ↗
+                                <img className="mt-2 w-full rounded-lg" src={pageUrl(src)} alt={`Page ${src.page} of ${src.file}`} />
+                              </a>
+                            )}
+                          </div>
                         </div>
                       </div>
                     );

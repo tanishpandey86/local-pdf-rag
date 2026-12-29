@@ -1,0 +1,32 @@
+{
+  "North.pdf": [
+    "Project Heron | Field survey\nThe team studies wetland birds in reed beds. The primary survey instrument or method is global positioning system (GPS).",
+    "Project Heron | Operations\nResearchers visited 18 sampling sites. The field team reports results every 2 weeks.",
+    "Project Dune | Field survey\nThe team studies sand movement in coastal dunes. The primary survey instrument or method is global positioning system (GPS).",
+    "Project Dune | Operations\nResearchers visited 35 sampling sites. The field team reports results every 5 weeks.",
+    "Project Orca | Field survey\nThe team studies whale migration in polar waters. The primary survey instrument or method is global positioning system (GPS).",
+    "Project Orca | Operations\nResearchers visited 51 sampling sites. The field team reports results every 8 weeks.",
+    "Project Moss | Field survey\nThe team studies plant diversity in rocky slopes. The primary survey instrument or method is computer vision (CV).",
+    "Project Moss | Operations\nResearchers visited 13 sampling sites. The field team reports results every 11 weeks."
+  ],
+  "South.pdf": [
+    "Project Cedar | Field survey\nThe team studies tree growth in hill forests. The primary survey instrument or method is light detection and ranging (LiDAR).",
+    "Project Cedar | Operations\nResearchers visited 42 sampling sites. The field team reports results every 3 weeks.",
+    "Project Finch | Field survey\nThe team studies bird calls in urban gardens. The primary survey instrument or method is machine learning (ML).",
+    "Project Finch | Operations\nResearchers visited 22 sampling sites. The field team reports results every 6 weeks.",
+    "Project Birch | Field survey\nThe team studies forest fires in dry woodlands. The primary survey instrument or method is machine learning (ML).",
+    "Project Birch | Operations\nResearchers visited 39 sampling sites. The field team reports results every 9 weeks.",
+    "Project Tern | Field survey\nThe team studies nest density in sea cliffs. The primary survey instrument or method is computer vision (CV).",
+    "Project Tern | Operations\nResearchers visited 33 sampling sites. The field team reports results every 12 weeks."
+  ],
+  "West.pdf": [
+    "Project Coral | Field survey\nThe team studies reef bleaching in shallow lagoons. The primary survey instrument or method is remotely operated vehicle (ROV).",
+    "Project Coral | Operations\nResearchers visited 27 sampling sites. The field team reports results every 4 weeks.",
+    "Project Lotus | Field survey\nThe team studies water quality in freshwater ponds. The primary survey instrument or method is internet of things (IoT).",
+    "Project Lotus | Operations\nResearchers visited 16 sampling sites. The field team reports results every 7 weeks.",
+    "Project Otter | Field survey\nThe team studies river pollution in river deltas. The primary survey instrument or method is internet of things (IoT).",
+    "Project Otter | Operations\nResearchers visited 24 sampling sites. The field team reports results every 10 weeks.",
+    "Project Pine | Field survey\nThe team studies canopy height in alpine forests. The primary survey instrument or method is light detection and ranging (LiDAR).",
+    "Project Pine | Operations\nResearchers visited 29 sampling sites. The field team reports results every 13 weeks."
+  ]
+}

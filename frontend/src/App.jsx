@@ -22,6 +22,7 @@ export default function App() {
   const [saved] = useState(loadChat);
   const [docs, setDocs] = useState([]);
   const [docId, setDocId] = useState(saved.docId);
+  const [partial, setPartial] = useState("");
   const [messages, setMessages] = useState(saved.messages);
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -92,11 +93,12 @@ export default function App() {
     setMessages((m) => [...m, { role: "user", text: question }]);
     setLoading(true);
     try {
-      const res = await ask(question, docId, history);
-      setMessages((m) => [...m, { role: "assistant", text: res.answer, sources: res.sources, query: res.query, fresh: true }]);
+      const res = await ask(question, docId, history, (delta) => setPartial((prev) => prev + delta));
+      setMessages((m) => [...m, { role: "assistant", text: res.answer, sources: res.sources, query: res.query, fresh: false }]);
     } catch (e) {
       setMessages((m) => [...m, { role: "assistant", error: true, text: e.message }]);
     } finally {
+      setPartial("");
       setLoading(false);
     }
   };
@@ -114,7 +116,7 @@ export default function App() {
           </div>
         )}
         <Chat
-          messages={messages}
+          messages={partial ? [...messages, { role: "assistant", text: partial.replace(/<think>[\s\S]*?(?:<\/think>|$)/g, "") }] : messages}
           loading={loading}
           onAsk={onAsk}
           onClear={() => setMessages([])}

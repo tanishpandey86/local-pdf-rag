@@ -12,7 +12,8 @@ class UploadResponse(BaseModel):
 
 class SearchRequest(BaseModel):
     query: str = Field(min_length=1)
-    k: int | None = None
+    mode: Literal["vector", "bm25", "hybrid", "rerank"] | None = None
+    k: int | None = Field(default=None, ge=1, le=50)
     doc_id: str | None = None
 
 
@@ -22,7 +23,9 @@ class Source(BaseModel):
     file: str
     page: int
     snippet: str
-    distance: float
+    distance: float | None
+    score: float | None = None
+    chunk: int | None = None
 
 
 class SearchResponse(BaseModel):
@@ -43,4 +46,6 @@ class AskRequest(BaseModel):
 class AskResponse(BaseModel):
     answer: str
     sources: list[Source]
-    query: str | None = None   # the standalone question actually searched, if it was rewritten
+    query: str | None = (
+        None  # the standalone question actually searched, if it was rewritten
+    )

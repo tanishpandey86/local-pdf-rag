@@ -1,4 +1,378 @@
 [
-  {"question": "Replace with a question about your PDF", "expected_file": "your_file.pdf", "expected_page": 1},
-  {"question": "Add 20-30 questions across your PDFs", "expected_file": "your_file.pdf", "expected_page": 2}
+  {
+    "question": "What is Project Heron studying?",
+    "answer": "wetland birds",
+    "pages": [
+      "North.pdf:1"
+    ]
+  },
+  {
+    "question": "Where does Heron use GPS?",
+    "answer": "reed beds",
+    "pages": [
+      "North.pdf:1"
+    ]
+  },
+  {
+    "question": "How many sites were visited by Heron?",
+    "answer": "18",
+    "pages": [
+      "North.pdf:2"
+    ]
+  },
+  {
+    "question": "How often does Heron publish findings?",
+    "answer": "2 weeks",
+    "pages": [
+      "North.pdf:2"
+    ]
+  },
+  {
+    "question": "What is Project Cedar studying?",
+    "answer": "tree growth",
+    "pages": [
+      "South.pdf:1"
+    ]
+  },
+  {
+    "question": "Where does Cedar use LiDAR?",
+    "answer": "hill forests",
+    "pages": [
+      "South.pdf:1"
+    ]
+  },
+  {
+    "question": "How many sites were visited by Cedar?",
+    "answer": "42",
+    "pages": [
+      "South.pdf:2"
+    ]
+  },
+  {
+    "question": "How often does Cedar publish findings?",
+    "answer": "3 weeks",
+    "pages": [
+      "South.pdf:2"
+    ]
+  },
+  {
+    "question": "What is Project Coral studying?",
+    "answer": "reef bleaching",
+    "pages": [
+      "West.pdf:1"
+    ]
+  },
+  {
+    "question": "Where does Coral use ROV?",
+    "answer": "shallow lagoons",
+    "pages": [
+      "West.pdf:1"
+    ]
+  },
+  {
+    "question": "How many sites were visited by Coral?",
+    "answer": "27",
+    "pages": [
+      "West.pdf:2"
+    ]
+  },
+  {
+    "question": "How often does Coral publish findings?",
+    "answer": "4 weeks",
+    "pages": [
+      "West.pdf:2"
+    ]
+  },
+  {
+    "question": "What is Project Dune studying?",
+    "answer": "sand movement",
+    "pages": [
+      "North.pdf:3"
+    ]
+  },
+  {
+    "question": "Where does Dune use GPS?",
+    "answer": "coastal dunes",
+    "pages": [
+      "North.pdf:3"
+    ]
+  },
+  {
+    "question": "How many sites were visited by Dune?",
+    "answer": "35",
+    "pages": [
+      "North.pdf:4"
+    ]
+  },
+  {
+    "question": "How often does Dune publish findings?",
+    "answer": "5 weeks",
+    "pages": [
+      "North.pdf:4"
+    ]
+  },
+  {
+    "question": "What is Project Finch studying?",
+    "answer": "bird calls",
+    "pages": [
+      "South.pdf:3"
+    ]
+  },
+  {
+    "question": "Where does Finch use ML?",
+    "answer": "urban gardens",
+    "pages": [
+      "South.pdf:3"
+    ]
+  },
+  {
+    "question": "How many sites were visited by Finch?",
+    "answer": "22",
+    "pages": [
+      "South.pdf:4"
+    ]
+  },
+  {
+    "question": "How often does Finch publish findings?",
+    "answer": "6 weeks",
+    "pages": [
+      "South.pdf:4"
+    ]
+  },
+  {
+    "question": "What is Project Lotus studying?",
+    "answer": "water quality",
+    "pages": [
+      "West.pdf:3"
+    ]
+  },
+  {
+    "question": "Where does Lotus use IoT?",
+    "answer": "freshwater ponds",
+    "pages": [
+      "West.pdf:3"
+    ]
+  },
+  {
+    "question": "How many sites were visited by Lotus?",
+    "answer": "16",
+    "pages": [
+      "West.pdf:4"
+    ]
+  },
+  {
+    "question": "How often does Lotus publish findings?",
+    "answer": "7 weeks",
+    "pages": [
+      "West.pdf:4"
+    ]
+  },
+  {
+    "question": "What is Project Orca studying?",
+    "answer": "whale migration",
+    "pages": [
+      "North.pdf:5"
+    ]
+  },
+  {
+    "question": "Where does Orca use GPS?",
+    "answer": "polar waters",
+    "pages": [
+      "North.pdf:5"
+    ]
+  },
+  {
+    "question": "How many sites were visited by Orca?",
+    "answer": "51",
+    "pages": [
+      "North.pdf:6"
+    ]
+  },
+  {
+    "question": "How often does Orca publish findings?",
+    "answer": "8 weeks",
+    "pages": [
+      "North.pdf:6"
+    ]
+  },
+  {
+    "question": "What is Project Birch studying?",
+    "answer": "forest fires",
+    "pages": [
+      "South.pdf:5"
+    ]
+  },
+  {
+    "question": "Where does Birch use ML?",
+    "answer": "dry woodlands",
+    "pages": [
+      "South.pdf:5"
+    ]
+  },
+  {
+    "question": "How many sites were visited by Birch?",
+    "answer": "39",
+    "pages": [
+      "South.pdf:6"
+    ]
+  },
+  {
+    "question": "How often does Birch publish findings?",
+    "answer": "9 weeks",
+    "pages": [
+      "South.pdf:6"
+    ]
+  },
+  {
+    "question": "What is Project Otter studying?",
+    "answer": "river pollution",
+    "pages": [
+      "West.pdf:5"
+    ]
+  },
+  {
+    "question": "Where does Otter use IoT?",
+    "answer": "river deltas",
+    "pages": [
+      "West.pdf:5"
+    ]
+  },
+  {
+    "question": "How many sites were visited by Otter?",
+    "answer": "24",
+    "pages": [
+      "West.pdf:6"
+    ]
+  },
+  {
+    "question": "How often does Otter publish findings?",
+    "answer": "10 weeks",
+    "pages": [
+      "West.pdf:6"
+    ]
+  },
+  {
+    "question": "What is Project Moss studying?",
+    "answer": "plant diversity",
+    "pages": [
+      "North.pdf:7"
+    ]
+  },
+  {
+    "question": "Where does Moss use CV?",
+    "answer": "rocky slopes",
+    "pages": [
+      "North.pdf:7"
+    ]
+  },
+  {
+    "question": "How many sites were visited by Moss?",
+    "answer": "13",
+    "pages": [
+      "North.pdf:8"
+    ]
+  },
+  {
+    "question": "How often does Moss publish findings?",
+    "answer": "11 weeks",
+    "pages": [
+      "North.pdf:8"
+    ]
+  },
+  {
+    "question": "What is Project Tern studying?",
+    "answer": "nest density",
+    "pages": [
+      "South.pdf:7"
+    ]
+  },
+  {
+    "question": "Where does Tern use CV?",
+    "answer": "sea cliffs",
+    "pages": [
+      "South.pdf:7"
+    ]
+  },
+  {
+    "question": "How many sites were visited by Tern?",
+    "answer": "33",
+    "pages": [
+      "South.pdf:8"
+    ]
+  },
+  {
+    "question": "How often does Tern publish findings?",
+    "answer": "12 weeks",
+    "pages": [
+      "South.pdf:8"
+    ]
+  },
+  {
+    "question": "What is Project Pine studying?",
+    "answer": "canopy height",
+    "pages": [
+      "West.pdf:7"
+    ]
+  },
+  {
+    "question": "Where does Pine use LiDAR?",
+    "answer": "alpine forests",
+    "pages": [
+      "West.pdf:7"
+    ]
+  },
+  {
+    "question": "How many sites were visited by Pine?",
+    "answer": "29",
+    "pages": [
+      "West.pdf:8"
+    ]
+  },
+  {
+    "question": "How often does Pine publish findings?",
+    "answer": "13 weeks",
+    "pages": [
+      "West.pdf:8"
+    ]
+  },
+  {
+    "question": "Compare site counts for Heron and Cedar.",
+    "pages": [
+      "North.pdf:2",
+      "South.pdf:2"
+    ],
+    "answer": "18 and 42"
+  },
+  {
+    "question": "Which method did Coral use and how many sites did it visit?",
+    "pages": [
+      "West.pdf:1",
+      "West.pdf:2"
+    ],
+    "answer": "ROV and 27"
+  },
+  {
+    "question": "How often does it report?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Tell me about Lotus."
+      }
+    ],
+    "standalone": "How often does Lotus report?",
+    "pages": [
+      "West.pdf:4"
+    ],
+    "answer": "7 weeks"
+  },
+  {
+    "question": "What was the budget of Heron?",
+    "pages": [],
+    "answer": null
+  },
+  {
+    "question": "Who founded Project Pine?",
+    "pages": [],
+    "answer": null
+  }
 ]

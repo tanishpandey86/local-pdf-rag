@@ -23,9 +23,29 @@ export const uploadPdf = (file) => {
   return req("/upload", { method: "POST", body: form });
 };
 
-export const ask = (question, docId, history = []) =>
-  req("/ask", {
+export const pageUrl = (src) =>
+  `${API}/documents/${encodeURIComponent(src.doc_id)}/pages/${src.page}/${src.chunk}`;
+
+export async function ask(question, docId, history, onDelta) {
+  const response = await fetch(API + "/ask/stream", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ question, doc_id: docId || null, history }),
   });
+  if (!response.ok) throw new Error("Could not start answer");
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let pending = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) throw new Error("Answer interrupted");
+    pending += value;
+    const lines = pending.split("\n");
+    pending = lines.pop();
+    for (const line of lines) {
+      const event = JSON.parse(line);
+      if (event.error) throw new Error(event.error);
+      if ("answer" in event) return event;
+      onDelta(event.delta);
+    }
+  }
+}

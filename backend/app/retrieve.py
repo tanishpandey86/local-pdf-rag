@@ -1,10 +1,12 @@
 """Hybrid search: vector similarity + case-insensitive keyword match, merged with
 Reciprocal Rank Fusion. Also handles abbreviations (ML -> machine learning)."""
-import math
+
 import re
+from functools import lru_cache
 
 from .config import settings
 from .embeddings import embed_query
+from .index import keyword_hits
 from .ingest import get_collection
 from .schemas import Source
 
@@ -21,9 +23,41 @@ ABBREVIATIONS = {
 }
 
 STOPWORDS = {
-    "a", "an", "the", "is", "are", "was", "were", "of", "in", "on", "to", "for", "and", "or",
-    "what", "which", "who", "how", "why", "when", "where", "does", "do", "did", "about",
-    "this", "that", "with", "from", "me", "tell", "explain", "give", "show", "find",
+    "a",
+    "an",
+    "the",
+    "is",
+    "are",
+    "was",
+    "were",
+    "of",
+    "in",
+    "on",
+    "to",
+    "for",
+    "and",
+    "or",
+    "what",
+    "which",
+    "who",
+    "how",
+    "why",
+    "when",
+    "where",
+    "does",
+    "do",
+    "did",
+    "about",
+    "this",
+    "that",
+    "with",
+    "from",
+    "me",
+    "tell",
+    "explain",
+    "give",
+    "show",
+    "find",
 }
 
 RRF_K = 60
@@ -41,59 +75,48 @@ def normalize(query: str) -> tuple[str, list[str]]:
         embed_text = f"information about {embed_text}"
 
     terms = [w for w in words if w not in STOPWORDS and len(w) >= 2]
-    terms += expansions                      # multi-word phrases are matched as phrases
+    terms += expansions  # multi-word phrases are matched as phrases
     return embed_text, list(dict.fromkeys(terms))
 
 
-def keyword_score(text: str, terms: list[str]) -> float:
-    score = 0.0
-    for t in terms:
-        n = len(re.findall(rf"\b{re.escape(t)}\b", text, flags=re.IGNORECASE))
-        if n:
-            score += 1 + math.log(n)
-    return score
+@lru_cache(maxsize=1)
+def reranker():
+    from fastembed.rerank.cross_encoder import TextCrossEncoder
+
+    return TextCrossEncoder(model_name="Xenova/ms-marco-MiniLM-L-6-v2")
 
 
-def _keyword_hits(terms: list[str], doc_id: str | None, limit: int) -> list[str]:
-    if not terms:
-        return []
-    data = get_collection().get(
-        where={"doc_id": doc_id} if doc_id else None,
-        include=["documents"],
-    )
-    scored = [(keyword_score(d, terms), i) for i, d in zip(data["ids"], data["documents"])]
-    scored = [x for x in scored if x[0] > 0]
-    scored.sort(reverse=True)
-    return [i for _, i in scored[:limit]]
-
-
-def search(query: str, k: int | None = None, doc_id: str | None = None) -> list[Source]:
+def search(query: str, k=None, doc_id=None, mode=None) -> list[Source]:
+    mode = mode or ("rerank" if settings.rerank else "hybrid")
     k = k or settings.top_k
     embed_text, terms = normalize(query)
     col = get_collection()
     where = {"doc_id": doc_id} if doc_id else None
 
     # 1) vector search
-    res = col.query(
-        query_embeddings=[embed_query(embed_text)],
-        n_results=max(k * 3, 15),
-        where=where,
-        include=["documents", "metadatas", "distances"],
-    )
-    chunks: dict[str, tuple[str, dict, float]] = {}
-    vector_rank: list[str] = []
-    for cid, doc, meta, dist in zip(res["ids"][0], res["documents"][0], res["metadatas"][0], res["distances"][0]):
-        chunks[cid] = (doc, meta, dist)
-        if dist <= settings.max_distance:
-            vector_rank.append(cid)
+    chunks = {}
+    vector_rank = []
+    if mode != "bm25" and col.count():
+        res = col.query(
+            query_embeddings=[embed_query(embed_text)],
+            n_results=max(k * 3, 15),
+            where=where,
+            include=["documents", "metadatas", "distances"],
+        )
+        for cid, doc, meta, dist in zip(
+            res["ids"][0], res["documents"][0], res["metadatas"][0], res["distances"][0]
+        ):
+            chunks[cid] = (doc, meta, dist)
+            if dist <= settings.max_distance:
+                vector_rank.append(cid)
 
     # 2) keyword search (case-insensitive)
-    keyword_rank = _keyword_hits(terms, doc_id, limit=k * 3)
+    keyword_rank = [] if mode == "vector" else keyword_hits(col, terms, doc_id, k * 3)
     missing = [i for i in keyword_rank if i not in chunks]
     if missing:
         extra = col.get(ids=missing, include=["documents", "metadatas"])
         for cid, doc, meta in zip(extra["ids"], extra["documents"], extra["metadatas"]):
-            chunks[cid] = (doc, meta, 0.0)       # distance 0.0 = no similarity score
+            chunks[cid] = (doc, meta, None)
 
     # 3) merge with Reciprocal Rank Fusion
     fused: dict[str, float] = {}
@@ -101,14 +124,14 @@ def search(query: str, k: int | None = None, doc_id: str | None = None) -> list[
         for rank, cid in enumerate(ranking):
             fused[cid] = fused.get(cid, 0.0) + 1.0 / (RRF_K + rank + 1)
 
+    if mode == "rerank" and fused:
+        ids = sorted(fused, key=fused.get, reverse=True)[: max(20, k * 3)]
+        scores = reranker().rerank(query, [chunks[c][0] for c in ids])
+        fused = dict(zip(ids, map(float, scores), strict=True))
+
     sources: list[Source] = []
-    seen: set[str] = set()
     for cid in sorted(fused, key=fused.get, reverse=True):
         doc, meta, dist = chunks[cid]
-        key = doc[:120]
-        if key in seen:                          # drop near-duplicate chunks
-            continue
-        seen.add(key)
         sources.append(
             Source(
                 id=len(sources) + 1,
@@ -116,7 +139,9 @@ def search(query: str, k: int | None = None, doc_id: str | None = None) -> list[
                 file=meta["file"],
                 page=meta["page"],
                 snippet=doc,
-                distance=round(dist, 4),
+                distance=round(dist, 4) if dist is not None else None,
+                score=fused[cid],
+                chunk=meta["chunk_index"],
             )
         )
         if len(sources) >= k:
@@ -126,9 +151,16 @@ def search(query: str, k: int | None = None, doc_id: str | None = None) -> list[
 
 # ---------- overview questions (summarize, key points) ----------
 OVERVIEW_HINTS = (
-    "summarize", "summarise", "summary", "overview", "key points",
-    "main points", "what is this document", "what is this pdf",
-    "about this document", "about this pdf",
+    "summarize",
+    "summarise",
+    "summary",
+    "overview",
+    "key points",
+    "main points",
+    "what is this document",
+    "what is this pdf",
+    "about this document",
+    "about this pdf",
 )
 
 
@@ -137,7 +169,7 @@ def is_overview_query(q: str) -> bool:
     return any(h in ql for h in OVERVIEW_HINTS)
 
 
-def all_chunks(doc_id: str | None = None, limit: int = 12) -> list[Source]:
+def all_chunks(doc_id: str | None = None) -> list[Source]:
     data = get_collection().get(
         where={"doc_id": doc_id} if doc_id else None,
         include=["documents", "metadatas"],
@@ -145,8 +177,16 @@ def all_chunks(doc_id: str | None = None, limit: int = 12) -> list[Source]:
     items = sorted(
         zip(data["documents"], data["metadatas"]),
         key=lambda x: (x[1]["file"], x[1]["page"], x[1]["chunk_index"]),
-    )[:limit]
+    )
     return [
-        Source(id=i + 1, doc_id=m["doc_id"], file=m["file"], page=m["page"], snippet=d, distance=0.0)
+        Source(
+            id=i + 1,
+            doc_id=m["doc_id"],
+            file=m["file"],
+            page=m["page"],
+            snippet=d,
+            distance=None,
+            chunk=m["chunk_index"],
+        )
         for i, (d, m) in enumerate(items)
     ]
