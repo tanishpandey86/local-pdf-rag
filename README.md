@@ -251,6 +251,19 @@ Search modes are `bm25`, `vector`, `hybrid` and `rerank`. Score is RRF rank fusi
 
 With Docker Compose and host Ollama reachable at host.docker.internal:11434, run `docker compose up --build` and open http://localhost:8080. The API listens on localhost:8000 and stores data in a named volume. Stop with `docker compose down`. Use only on a trusted local machine. The API has no authentication.
 
+## Try the sample reports
+
+With the backend environment active, run these commands from the repository root to generate three synthetic PDFs locally.
+
+```bash
+mkdir -p sample-reports
+python -c "from eval.run_eval import build, Path; print(*build(Path('sample-reports')), sep='\n')"
+```
+
+1. Upload `North.pdf` and `South.pdf` from `sample-reports/`. Select all documents.
+2. Ask **How many sampling sites did Project Heron visit?** Open the citation and check that page 2 of `North.pdf` says **18**.
+3. Ask **Compare the site counts for Heron and Cedar.** Check for **18** and **42** respectively. Cedar’s count appears on page 2 of `South.pdf`.
+
 ## Evaluation
 
 A local run with EmbeddingGemma and three synthetic field reports (24 pages) gave these results on 51 answerable questions.
