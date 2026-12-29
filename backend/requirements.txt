@@ -1,7 +1,8 @@
 fastapi
 uvicorn[standard]
 python-multipart
-pymupdf
+numpy
+pymupdf>=1.26
 chromadb
 openai
 httpx

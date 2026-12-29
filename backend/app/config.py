@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -18,6 +19,11 @@ class Settings(BaseSettings):
     openai_llm_model: str = "gpt-4o-mini"
     openai_embed_model: str = "text-embedding-3-small"
 
+    semantic_chunks: bool = False
+    semantic_threshold: float = 0.65
+    rerank: bool = False
+    ocr: bool = False
+    tables: bool = True
     chunk_words: int = 300
     chunk_overlap_words: int = 40
     top_k: int = 6
